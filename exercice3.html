@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercice 3 – Plateforme eServices</title>
+  <style>
+    /* ═══════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      background: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ═══════════════════════════════
+       CONTENEUR PRINCIPAL (desktop)
+       → image à gauche | formulaire à droite
+    ═══════════════════════════════ */
+    .login-wrapper {
+      display: flex;
+      width: 620px;
+      min-height: 420px;
+      background: #fff;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* ── PANNEAU IMAGE (gauche) ── */
+    .login-image {
+      flex: 0 0 280px;
+      background:
+        linear-gradient(to bottom right, rgba(0,80,150,0.45), rgba(0,40,100,0.6)),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/ENSAH_Al_Hoceima.jpg/640px-ENSAH_Al_Hoceima.jpg')
+        center / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .login-image .logo-circle {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .login-image .logo-letter {
+      font-size: 2.4rem;
+      font-weight: bold;
+      color: #fff;
+      font-style: italic;
+    }
+
+    .login-image .logo-text {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
+    /* ── PANNEAU FORMULAIRE (droite) ── */
+    .login-form-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 32px;
+    }
+
+    .login-form-panel h2 {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    /* Champs */
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field input[type="text"],
+    .form-field input[type="email"],
+    .form-field input[type="password"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .form-field input:focus {
+      border-color: #2979c5;
+    }
+
+    /* Checkbox */
+    .form-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 14px;
+      font-size: .85rem;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .form-check input[type="checkbox"] {
+      accent-color: #2979c5;
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Message d'erreur */
+    .error-msg {
+      color: #e53935;
+      font-size: .82rem;
+      margin-bottom: 10px;
+    }
+
+    /* Bouton */
+    .btn-connect {
+      width: 100%;
+      padding: 10px;
+      background: #2979c5;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: .95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background .2s;
+      margin-bottom: 14px;
+    }
+
+    .btn-connect:hover {
+      background: #1a5ea3;
+    }
+
+    /* Liens secondaires */
+    .form-links {
+      text-align: center;
+      font-size: .82rem;
+      color: #777;
+      line-height: 1.8;
+    }
+
+    .form-links a {
+      color: #e53935;
+      text-decoration: none;
+    }
+
+    .form-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Copyright */
+    .copyright {
+      text-align: center;
+      font-size: .75rem;
+      color: #aaa;
+      margin-top: 20px;
+    }
+
+    /* ═══════════════════════════════
+       RESPONSIVE — TABLETTE (≤ 768px)
+       → colonne unique, image disparaît,
+         formulaire centré
+    ═══════════════════════════════ */
+    @media (max-width: 768px) {
+      body {
+        background: #fff;
+        align-items: flex-start;
+        padding: 30px 16px;
+      }
+
+      .login-wrapper {
+        flex-direction: column;
+        width: 100%;
+        max-width: 420px;
+        min-height: auto;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+      }
+
+      /* Cacher l'image sur mobile/tablette */
+      .login-image {
+        display: none;
+      }
+
+      .login-form-panel {
+        padding: 28px 24px;
+      }
+    }
+
+    /* ═══════════════════════════════
+       RESPONSIVE — MOBILE (≤ 480px)
+    ═══════════════════════════════ */
+    @media (max-width: 480px) {
+      .login-form-panel {
+        padding: 22px 16px;
+      }
+
+      .login-form-panel h2 {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrapper">
+
+    <!-- IMAGE GAUCHE (visible uniquement desktop) -->
+    <div class="login-image">
+      <div class="logo-circle">
+        <span class="logo-letter">e</span>
+      </div>
+      <span class="logo-text">e-Services</span>
+    </div>
+
+    <!-- FORMULAIRE DROITE -->
+    <div class="login-form-panel">
+      <h2>Plateforme eServices</h2>
+
+      <div class="form-field">
+        <input type="email" placeholder="tarikboudaa@yahoo.fr" value="tarikboudaa@yahoo.fr" />
+      </div>
+
+      <div class="form-field">
+        <input type="password" placeholder="••••••••••••" value="123456789012" />
+      </div>
+
+      <label class="form-check">
+        <input type="checkbox" />
+        Se rappeler de moi
+      </label>
+
+      <p class="error-msg">Login ou mot de passe invalides</p>
+
+      <button class="btn-connect">Se connecter</button>
+
+      <div class="form-links">
+        <a href="#">Mot de passe oublié ?</a><br>
+        <a href="#">Questions ?</a>
+      </div>
+
+      <p class="copyright">Copyright &copy; 2020 – Tous droits réservés</p>
+    </div>
+
+  </div>
+
+</body>
+</html>

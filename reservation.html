@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Rabat Royale – Réservation</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── BANDEAU ── */
+    .page-banner{
+      background:
+        linear-gradient(135deg,rgba(10,25,50,.85) 0%,rgba(45,106,79,.7) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Tour_Hassan_Rabat.jpg/1280px-Tour_Hassan_Rabat.jpg')
+        center/cover no-repeat;
+      padding:5rem 2rem 4rem; text-align:center; color:#fff;
+    }
+    .page-banner h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.2rem,6vw,4rem); margin-bottom:.5rem;
+    }
+    .page-banner h1 em{ color:var(--or-clair); font-style:italic; }
+    .page-banner p{ color:rgba(255,255,255,.8); }
+    .breadcrumb{ font-size:.8rem; color:rgba(255,255,255,.6); margin-bottom:1rem; letter-spacing:2px; text-transform:uppercase; }
+    .breadcrumb a{ color:var(--or); text-decoration:none; }
+
+    /* ── SECTION FORM ── */
+    .section-form{ padding:4rem 0 5rem; }
+    .form-wrap{
+      max-width:860px; margin:0 auto;
+      background:#fff;
+      border:1px solid rgba(26,58,92,.1);
+      box-shadow:0 8px 40px rgba(26,58,92,.12);
+    }
+    .form-head{
+      background:var(--bleu); color:#fff;
+      padding:1.8rem 2.5rem;
+      display:flex; align-items:center; gap:1rem;
+    }
+    .form-head h2{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.6rem; color:var(--or);
+    }
+    .form-head p{ font-size:.88rem; color:rgba(255,255,255,.7); margin-top:.2rem; }
+    .form-head .form-icon{ font-size:2.5rem; }
+
+    form{ padding:2.5rem; }
+
+    /* ── FIELDSETS ── */
+    fieldset{
+      border:1px solid rgba(26,58,92,.15);
+      padding:1.5rem 1.8rem;
+      margin-bottom:1.8rem;
+    }
+    legend{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.1rem; font-weight:700; color:var(--bleu);
+      padding:0 .6rem;
+      display:flex; align-items:center; gap:.4rem;
+    }
+
+    .form-row{
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:1.2rem; margin-bottom:1.2rem;
+    }
+    .form-row.full{ grid-template-columns:1fr; }
+
+    .form-group{ display:flex; flex-direction:column; gap:.35rem; }
+    label{
+      font-size:.82rem; font-weight:700; letter-spacing:.8px;
+      text-transform:uppercase; color:var(--bleu);
+    }
+    label .req{ color:var(--rouge-maro); margin-left:2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="number"],
+    input[type="tel"],
+    select, textarea{
+      width:100%; padding:.75rem 1rem;
+      border:1.5px solid rgba(26,58,92,.2);
+      background:var(--blanc);
+      font-family:'Nunito Sans',sans-serif;
+      font-size:.92rem; color:var(--brun);
+      transition:border-color .2s, box-shadow .2s;
+      outline:none;
+      border-radius:0;
+      -webkit-appearance:none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color:var(--bleu);
+      box-shadow:0 0 0 3px rgba(26,58,92,.1);
+    }
+    select{
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231A3A5C' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;
+      background-position:right 1rem center;
+      padding-right:2.5rem;
+    }
+    textarea{ resize:vertical; min-height:110px; }
+
+    /* ── RADIO & CHECKBOX ── */
+    .radio-group, .check-group{ display:flex; flex-direction:column; gap:.6rem; }
+    .radio-item, .check-item{
+      display:flex; align-items:center; gap:.7rem;
+      cursor:pointer; font-size:.92rem; color:var(--brun);
+      padding:.55rem .8rem;
+      border:1.5px solid rgba(26,58,92,.15);
+      transition:background .2s, border-color .2s;
+    }
+    .radio-item:hover, .check-item:hover{
+      background:rgba(201,168,76,.1); border-color:var(--or);
+    }
+    .radio-item input, .check-item input{ accent-color:var(--bleu); width:16px; height:16px; }
+
+    .hebergement-grid{
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1rem; margin-top:.5rem;
+    }
+    .heb-card{
+      border:2px solid rgba(26,58,92,.15);
+      padding:1.2rem 1rem; text-align:center; cursor:pointer;
+      transition:border-color .2s, background .2s;
+    }
+    .heb-card input[type="radio"]{ display:none; }
+    .heb-card:has(input:checked){
+      border-color:var(--bleu); background:rgba(26,58,92,.06);
+    }
+    .heb-card .heb-icon{ font-size:2rem; margin-bottom:.5rem; }
+    .heb-card .heb-titre{ font-weight:700; font-size:.9rem; color:var(--bleu); margin-bottom:.2rem; }
+    .heb-card .heb-desc{ font-size:.78rem; color:var(--gris); }
+
+    /* ── SUBMIT ── */
+    .form-footer{
+      background:var(--creme); padding:1.5rem 2.5rem;
+      display:flex; align-items:center; justify-content:space-between;
+      border-top:1px solid rgba(26,58,92,.1); flex-wrap:wrap; gap:1rem;
+    }
+    .form-footer p{ font-size:.82rem; color:var(--gris); }
+    .form-footer p strong{ color:var(--rouge-maro); }
+
+    .btn-submit{
+      background:var(--bleu); color:#fff;
+      border:none; padding:.9rem 2.5rem;
+      font-family:'Nunito Sans',sans-serif;
+      font-size:.9rem; font-weight:700;
+      letter-spacing:1px; text-transform:uppercase;
+      cursor:pointer; transition:background .2s, transform .15s;
+    }
+    .btn-submit:hover{ background:var(--bleu-med); transform:translateY(-2px); }
+    .btn-submit:active{ transform:translateY(0); }
+
+    /* ── AVANTAGES ── */
+    .avantages{
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1rem; margin-top:3rem;
+    }
+    .avantage{
+      text-align:center; padding:1.5rem 1rem;
+      background:var(--creme);
+      border-top:3px solid var(--or);
+    }
+    .avantage .av-icon{ font-size:1.8rem; margin-bottom:.5rem; }
+    .avantage h4{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1rem; color:var(--bleu); margin-bottom:.3rem;
+    }
+    .avantage p{ font-size:.83rem; color:var(--gris); }
+
+    @media(max-width:650px){
+      .form-row{ grid-template-columns:1fr; }
+      .hebergement-grid{ grid-template-columns:1fr; }
+      .avantages{ grid-template-columns:1fr; }
+      form{ padding:1.5rem; }
+      .form-footer{ flex-direction:column; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="etoile">★</span> Rabat Royale</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="lieux.html">Lieux Touristiques</a></li>
+        <li><a href="reservation.html" class="actif">Réservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════ BANDEAU ══════ -->
+<div class="page-banner">
+  <div class="breadcrumb"><a href="index.html">Accueil</a> &rsaquo; Réservation</div>
+  <h1>Votre <em>Réservation</em></h1>
+  <p>Planifiez votre visite de Rabat et choisissez votre hébergement idéal</p>
+</div>
+
+<!-- ══════ FORMULAIRE ══════ -->
+<section class="section-form">
+  <div class="container">
+    <div class="form-wrap">
+
+      <div class="form-head">
+        <div class="form-icon">🗺️</div>
+        <div>
+          <h2>Formulaire de Réservation</h2>
+          <p>Remplissez les informations ci-dessous — réponse sous 24h</p>
+        </div>
+      </div>
+
+      <form action="#" method="post" novalidate>
+
+        <!-- 1. Informations personnelles -->
+        <fieldset>
+          <legend>👤 Informations personnelles</legend>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nom">Nom complet <span class="req">*</span></label>
+              <input type="text" id="nom" name="nom"
+                placeholder="Ex : HIBA el othemany" required
+                autocomplete="name"/>
+            </div>
+            <div class="form-group">
+              <label for="email">Adresse email <span class="req">*</span></label>
+              <input type="email" id="email" name="email"
+                placeholder="exemple@email.com" required
+                autocomplete="email"/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" name="telephone"
+                placeholder="+212 6 XX XX XX XX"
+                autocomplete="tel"/>
+            </div>
+            <div class="form-group">
+              <label for="nationalite">Nationalité</label>
+              <input type="text" id="nationalite" name="nationalite"
+                placeholder="Ex : Marocaine, Française…"/>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. Détails du séjour -->
+        <fieldset>
+          <legend>📅 Détails du séjour</legend>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date-arrivee">Date d'arrivée <span class="req">*</span></label>
+              <input type="date" id="date-arrivee" name="date-arrivee" required/>
+            </div>
+            <div class="form-group">
+              <label for="date-depart">Date de départ <span class="req">*</span></label>
+              <input type="date" id="date-depart" name="date-depart" required/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nb-personnes">Nombre de personnes <span class="req">*</span></label>
+              <input type="number" id="nb-personnes" name="nb-personnes"
+                min="1" max="50" value="2" required/>
+            </div>
+            <div class="form-group">
+              <label for="nb-enfants">Dont enfants (- de 12 ans)</label>
+              <input type="number" id="nb-enfants" name="nb-enfants"
+                min="0" max="20" value="0"/>
+            </div>
+          </div>
+
+          <!-- Datalist villes -->
+          <div class="form-row full">
+            <div class="form-group">
+              <label for="ville-depart">Ville de départ / provenance</label>
+              <input type="text" id="ville-depart" name="ville-depart"
+                list="villes-liste"
+                placeholder="Saisissez ou choisissez votre ville…"/>
+              <datalist id="villes-liste">
+                <!-- Maroc -->
+                <option value="Casablanca – Maroc"/>
+                <option value="Fès – Maroc"/>
+                <option value="Marrakech – Maroc"/>
+                <option value="Tanger – Maroc"/>
+                <option value="Agadir – Maroc"/>
+                <option value="Meknès – Maroc"/>
+                <option value="Oujda – Maroc"/>
+                <option value="Tétouan – Maroc"/>
+                <!-- International -->
+                <option value="Paris – France"/>
+                <option value="Lyon – France"/>
+                <option value="Marseille – France"/>
+                <option value="Madrid – Espagne"/>
+                <option value="Londres – Royaume-Uni"/>
+                <option value="Bruxelles – Belgique"/>
+                <option value="Montréal – Canada"/>
+                <option value="Amsterdam – Pays-Bas"/>
+                <option value="Genève – Suisse"/>
+                <option value="Dubai – Émirats Arabes Unis"/>
+                <option value="Riyad – Arabie Saoudite"/>
+              </datalist>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 3. Type de visite -->
+        <fieldset>
+          <legend>🗺️ Type de visite souhaité</legend>
+
+          <div class="form-row full">
+            <div class="radio-group">
+              <label class="radio-item">
+                <input type="radio" name="type-visite" value="patrimoine" checked/>
+                🏯 Visite patrimoniale — monuments historiques, médina, sites UNESCO
+              </label>
+              <label class="radio-item">
+                <input type="radio" name="type-visite" value="culturelle"/>
+                🎭 Visite culturelle — musées, galeries, festivals et traditions
+              </label>
+              <label class="radio-item">
+                <input type="radio" name="type-visite" value="gastronomique"/>
+                🍽️ Circuit gastronomique — restaurants, marchés, cours de cuisine
+              </label>
+              <label class="radio-item">
+                <input type="radio" name="type-visite" value="nature"/>
+                🌊 Visite nature & plages — côte atlantique, jardins, excursions
+              </label>
+              <label class="radio-item">
+                <input type="radio" name="type-visite" value="sur-mesure"/>
+                ✨ Circuit sur mesure — combinaison personnalisée selon vos envies
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 4. Hébergement -->
+        <fieldset>
+          <legend>🏨 Choix de l'hébergement</legend>
+
+          <div class="hebergement-grid">
+
+            <label class="heb-card">
+              <input type="radio" name="hebergement" value="hotel" checked/>
+              <div class="heb-icon">🏨</div>
+              <div class="heb-titre">Hôtel</div>
+              <div class="heb-desc">Confort, services inclus, petit-déjeuner en option</div>
+            </label>
+
+            <label class="heb-card">
+              <input type="radio" name="hebergement" value="appartement"/>
+              <div class="heb-icon">🏠</div>
+              <div class="heb-titre">Appartement à louer</div>
+              <div class="heb-desc">Indépendance, cuisine équipée, idéal pour familles</div>
+            </label>
+
+            <label class="heb-card">
+              <input type="radio" name="hebergement" value="maison-accueil"/>
+              <div class="heb-icon">🏡</div>
+              <div class="heb-titre">Maison d'accueil</div>
+              <div class="heb-desc">Riad traditionnel, ambiance authentique, accueil chaleureux</div>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- 5. Services additionnels -->
+        <fieldset>
+          <legend>➕ Services additionnels</legend>
+
+          <div class="check-group">
+            <label class="check-item">
+              <input type="checkbox" name="services" value="guide"/>
+              🧭 Guide touristique privé francophone
+            </label>
+            <label class="check-item">
+              <input type="checkbox" name="services" value="transport"/>
+              🚐 Transfert aéroport Rabat-Salé aller/retour
+            </label>
+            <label class="check-item">
+              <input type="checkbox" name="services" value="repas"/>
+              🍽️ Demi-pension (dîner inclus)
+            </label>
+            <label class="check-item">
+              <input type="checkbox" name="services" value="excursion"/>
+              🌄 Excursion d'une journée vers Chefchaouen ou Meknès
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 6. Message -->
+        <fieldset>
+          <legend>💬 Demandes particulières</legend>
+          <div class="form-group">
+            <label for="message">Informations complémentaires</label>
+            <textarea id="message" name="message"
+              placeholder="Besoins spécifiques, allergies alimentaires, accessibilité, préférences…"></textarea>
+          </div>
+        </fieldset>
+
+        <!-- FOOTER FORMULAIRE -->
+        <div class="form-footer">
+          <p><strong>*</strong> Champs obligatoires. Aucun paiement n'est requis à ce stade.</p>
+          <button type="submit" class="btn-submit">✈️ Envoyer ma demande</button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Avantages -->
+    <div class="avantages">
+      <div class="avantage">
+        <div class="av-icon">⚡</div>
+        <h4>Réponse rapide</h4>
+        <p>Confirmation de disponibilité sous 24 heures ouvrées</p>
+      </div>
+      <div class="avantage">
+        <div class="av-icon">🔒</div>
+        <h4>Sans engagement</h4>
+        <p>Aucun paiement à l'étape de la demande de réservation</p>
+      </div>
+      <div class="avantage">
+        <div class="av-icon">🎖️</div>
+        <h4>Guides certifiés</h4>
+        <p>Tous nos guides sont agréés par l'Office National du Tourisme</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>★ Rabat Royale</h4>
+      <p>Votre guide touristique pour découvrir Rabat, capitale royale et patrimoine mondial de l'UNESCO.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="lieux.html">Lieux Touristiques</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact rapide</h4>
+      <p>
+        📍 Avenue Mohammed V, Rabat, Maroc<br>
+        📞 +212 5 37 00 00 00<br>
+        ✉️ info@rabat-royale.ma
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Rabat Royale – Guide Touristique | Projet HTML5 Éducatif
+  </div>
+</footer>
+
+</body>
+</html>

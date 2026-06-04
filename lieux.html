@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Rabat Royale – Lieux Touristiques</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── BANDEAU PAGE ── */
+    .page-banner{
+      background:
+        linear-gradient(135deg,rgba(10,25,50,.82) 0%,rgba(26,58,92,.7) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Tour_Hassan_Rabat.jpg/1280px-Tour_Hassan_Rabat.jpg')
+        center/cover no-repeat;
+      padding:5rem 2rem 4rem;
+      text-align:center; color:#fff;
+    }
+    .page-banner h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.2rem,6vw,4rem); margin-bottom:.5rem;
+    }
+    .page-banner h1 em{ color:var(--or-clair); font-style:italic; }
+    .page-banner p{ color:rgba(255,255,255,.8); font-size:1rem; }
+    .breadcrumb{
+      font-size:.8rem; color:rgba(255,255,255,.6);
+      margin-bottom:1rem; text-transform:uppercase; letter-spacing:2px;
+    }
+    .breadcrumb a{ color:var(--or); text-decoration:none; }
+
+    /* ── GALERIE LIEUX ── */
+    .section-lieux{ padding:4rem 0 3rem; }
+    .galerie{
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1.5rem; margin-bottom:4rem;
+    }
+    .lieu-card{
+      background:#fff;
+      border:1px solid rgba(26,58,92,.1);
+      overflow:hidden;
+      transition:transform .25s, box-shadow .25s;
+    }
+    .lieu-card:hover{ transform:translateY(-6px); box-shadow:0 12px 30px rgba(26,58,92,.15); }
+    .lieu-card img{
+      width:100%; height:200px; object-fit:cover;
+      display:block;
+      background:var(--creme);
+    }
+    .lieu-card-body{ padding:1.2rem 1.3rem; }
+    .lieu-card-body h3{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.2rem; color:var(--bleu); margin-bottom:.3rem;
+    }
+    .lieu-card-body p{ font-size:.86rem; color:var(--gris); line-height:1.6; }
+    .badge{
+      display:inline-block;
+      font-size:.7rem; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+      padding:.2rem .6rem; margin-bottom:.5rem;
+      background:var(--or); color:var(--bleu);
+    }
+
+    /* ── TABLEAU ── */
+    .section-tableau{ background:var(--creme); padding:4rem 0; }
+    .section-tableau .container{ overflow-x:auto; }
+
+    table{
+      width:100%; border-collapse:collapse;
+      font-size:.9rem; background:#fff;
+      box-shadow:0 4px 20px rgba(26,58,92,.1);
+    }
+    thead tr{
+      background:var(--bleu); color:#fff;
+    }
+    thead th{
+      padding:1rem 1.2rem; text-align:left;
+      font-family:'Cormorant Garamond',serif;
+      font-size:1rem; font-weight:600; letter-spacing:.5px;
+      border-bottom:3px solid var(--or);
+    }
+    tbody tr{ border-bottom:1px solid rgba(26,58,92,.08); }
+    tbody tr:nth-child(even){ background:rgba(248,244,236,.6); }
+    tbody tr:hover{ background:rgba(201,168,76,.1); }
+    tbody td{ padding:.9rem 1.2rem; color:#3d2e22; vertical-align:middle; }
+    tbody td:first-child{ font-weight:600; color:var(--bleu); }
+
+    /* étoiles rating */
+    .stars{ color:var(--or); letter-spacing:2px; }
+    .stars.grey{ color:#ccc; }
+
+    /* tarif badge */
+    .tarif{
+      display:inline-block; background:var(--vert);
+      color:#fff; padding:.2rem .7rem;
+      font-size:.8rem; font-weight:700; letter-spacing:.5px;
+    }
+    .tarif.gratuit{ background:var(--bleu-med); }
+
+    tfoot tr{ background:var(--brun); color:rgba(255,255,255,.8); }
+    tfoot td{
+      padding:.9rem 1.2rem; font-size:.82rem;
+      border-top:2px solid var(--or);
+      font-style:italic;
+    }
+
+    @media(max-width:900px){
+      .galerie{ grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:580px){
+      .galerie{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="etoile">★</span> Rabat Royale</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="lieux.html" class="actif">Lieux Touristiques</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════ BANDEAU ══════ -->
+<div class="page-banner">
+  <div class="breadcrumb"><a href="index.html">Accueil</a> &rsaquo; Lieux Touristiques</div>
+  <h1>Lieux <em>Touristiques</em></h1>
+  <p>Découvrez les joyaux historiques et culturels de la capitale royale du Maroc</p>
+</div>
+
+<!-- ══════ GALERIE ══════ -->
+<section class="section-lieux">
+  <div class="container">
+    <h2 class="titre-section">Nos Incontournables</h2>
+    <p class="sous-titre">Six sites à ne pas manquer lors de votre séjour à Rabat</p>
+
+    <div class="galerie">
+
+      <!-- Lieu 1 -->
+      <div class="lieu-card">
+        <img
+          src="tourHassan.jpeg"
+          alt="Tour Hassan – Rabat"/>
+        <div class="lieu-card-body">
+          <span class="badge">Monument</span>
+          <h3>Tour Hassan</h3>
+          <p>Minaret inachevé de la grande mosquée almohade (XII<sup>e</sup> s.), symbole iconique de Rabat. Classée UNESCO.</p>
+        </div>
+      </div>
+
+      <!-- Lieu 2 -->
+      <div class="lieu-card">
+        <img
+          src="musole.jpeg"
+          alt="Mausolée Mohammed V"/>
+        <div class="lieu-card-body">
+          <span class="badge">Patrimoine Royal</span>
+          <h3>Mausolée Mohammed V</h3>
+          <p>Chef-d'œuvre de l'art funéraire marocain contemporain abritant les tombeaux des rois Hassan II et Mohammed V.</p>
+        </div>
+      </div>
+
+      <!-- Lieu 3 -->
+      <div class="lieu-card">
+        <img
+          src="chellah.jpeg"
+          alt="Kasbah des Oudaïas"/>
+        <div class="lieu-card-body">
+          <span class="badge">Historique</span>
+          <h3>Kasbah des Oudaïas</h3>
+          <p>Forteresse médiévale aux ruelles bleues et blanches surplombant l'embouchure de l'oued Bou Regreg.</p>
+        </div>
+      </div>
+
+      <!-- Lieu 4 -->
+      <div class="lieu-card">
+        <img
+          src="c:\Users\hp\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\BA6AFB950F85DD52D7F2C14CE452CBE985A8025A\transfers\2026-18\WhatsApp Image 2026-05-01 at 11.38.01 AM.jpeg"
+          alt="Nécropole de Chellah"/>
+        <div class="lieu-card-body">
+          <span class="badge">Archéologie</span>
+          <h3>Nécropole de Chellah</h3>
+          <p>Site antique romain (Sala Colonia) devenu nécropole mérinide, entouré de jardins luxuriants et de cigognes.</p>
+        </div>
+      </div>
+
+      <!-- Lieu 5 -->
+      <div class="lieu-card">
+        <img
+          src="musee.jpeg"
+          alt="Musée Archéologique"/>
+        <div class="lieu-card-body">
+          <span class="badge">Musée</span>
+          <h3>Musée Archéologique</h3>
+          <p>L'un des plus importants musées du Maroc avec des collections allant de la Préhistoire à la période islamique.</p>
+        </div>
+      </div>
+
+      <!-- Lieu 6 -->
+      <div class="lieu-card">
+        <img
+          src="jardinsexoutiques.jpeg"
+          alt="Jardins Exotiques"/>
+        <div class="lieu-card-body">
+          <span class="badge">Nature</span>
+          <h3>Jardins Exotiques de Salé</h3>
+          <p>Magnifiques jardins thématiques regroupant des plantes du monde entier, à quelques kilomètres de Rabat.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TABLEAU ══════ -->
+<section class="section-tableau">
+  <div class="container">
+    <h2 class="titre-section">Tableau Récapitulatif des Sites</h2>
+    <p class="sous-titre">Informations pratiques pour organiser votre visite</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Lieu touristique</th>
+          <th>Catégorie</th>
+          <th>Horaires d'ouverture</th>
+          <th>Tarif d'entrée</th>
+          <th>Note visiteurs</th>
+          <th>Durée recommandée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tour Hassan</td>
+          <td>Monument historique</td>
+          <td>08h00 – 18h00 (7j/7)</td>
+          <td><span class="tarif gratuit">Gratuit</span></td>
+          <td><span class="stars">★★★★★</span></td>
+          <td>1h – 1h30</td>
+        </tr>
+        <tr>
+          <td>Mausolée Mohammed V</td>
+          <td>Patrimoine royal</td>
+          <td>08h00 – 18h00 (7j/7)</td>
+          <td><span class="tarif gratuit">Gratuit</span></td>
+          <td><span class="stars">★★★★★</span></td>
+          <td>1h – 2h</td>
+        </tr>
+        <tr>
+          <td>Kasbah des Oudaïas</td>
+          <td>Forteresse médiévale</td>
+          <td>09h00 – 17h30 (7j/7)</td>
+          <td><span class="tarif">10 MAD</span></td>
+          <td><span class="stars">★★★★</span><span class="stars grey">★</span></td>
+          <td>1h30 – 2h</td>
+        </tr>
+        <tr>
+          <td>Nécropole de Chellah</td>
+          <td>Site archéologique</td>
+          <td>08h30 – 17h30 (fermé lun.)</td>
+          <td><span class="tarif">20 MAD</span></td>
+          <td><span class="stars">★★★★</span><span class="stars grey">★</span></td>
+          <td>1h – 1h30</td>
+        </tr>
+        <tr>
+          <td>Musée Archéologique</td>
+          <td>Musée national</td>
+          <td>09h00 – 16h30 (fermé mar.)</td>
+          <td><span class="tarif">20 MAD</span></td>
+          <td><span class="stars">★★★★</span><span class="stars grey">★</span></td>
+          <td>2h – 3h</td>
+        </tr>
+        <tr>
+          <td>Jardins Exotiques de Salé</td>
+          <td>Parc naturel</td>
+          <td>09h00 – 18h00 (7j/7)</td>
+          <td><span class="tarif">30 MAD</span></td>
+          <td><span class="stars">★★★</span><span class="stars grey">★★</span></td>
+          <td>2h – 3h</td>
+        </tr>
+        <tr>
+          <td>Médina de Rabat</td>
+          <td>Quartier historique</td>
+          <td>Toute la journée (7j/7)</td>
+          <td><span class="tarif gratuit">Gratuit</span></td>
+          <td><span class="stars">★★★★</span><span class="stars grey">★</span></td>
+          <td>2h – 4h</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="6">
+            ℹ️ Tarifs et horaires à titre indicatif — vérifiez auprès des sites avant votre visite. 
+            Guides officiels disponibles sur place. 
+            Réductions disponibles pour les étudiants et les groupes.
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>★ Rabat Royale</h4>
+      <p>Votre guide touristique pour découvrir Rabat, capitale royale et patrimoine mondial de l'UNESCO.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="lieux.html">Lieux Touristiques</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact rapide</h4>
+      <p>
+        📍 Avenue Mohammed V, Rabat, Maroc<br>
+        📞 +212 5 37 00 00 00<br>
+        ✉️ info@rabat-royale.ma
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Rabat Royale – Guide Touristique | Projet HTML5 Éducatif
+  </div>
+</footer>
+
+</body>
+</html>

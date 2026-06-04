@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Rabat Royale – Accueil</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── HERO ── */
+    .hero{
+      min-height:90vh;
+      background:
+        linear-gradient(to bottom,rgba(10,25,50,.6) 0%,rgba(10,25,50,.35) 55%,rgba(10,25,50,.8) 100%),
+        url('rabat1.jpeg')
+        center/cover no-repeat;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:2rem;
+    }
+    .hero-content{ max-width:720px; }
+ 
+    .hero-badge{
+      display:inline-block;
+      color:var(--or-clair); font-size:.78rem;
+      letter-spacing:4px; text-transform:uppercase;
+      border:1px solid var(--or-clair);
+      padding:.4rem 1.4rem; margin-bottom:1.6rem;
+      animation:glide .9s ease both;
+    }
+    .hero h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(3rem,8vw,6rem);
+      color:#fff; line-height:1.05;
+      animation:glide 1s .15s ease both;
+    }
+    .hero h1 em{ color:var(--or-clair); font-style:italic; }
+    .hero-sub{
+      color:rgba(255,255,255,.88); font-weight:300;
+      font-size:1.1rem; margin:1.6rem 0 2.4rem;
+      animation:glide 1s .3s ease both;
+    }
+    .hero-btns{
+      display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+      animation:glide 1s .45s ease both;
+    }
+    @keyframes glide{
+      from{ opacity:0; transform:translateY(-22px); }
+      to  { opacity:1; transform:translateY(0); }
+    }
+ 
+    /* ── STATS BAND ── */
+    .stats-band{
+      background:var(--bleu);
+      color:#fff;
+    }
+    .stats-inner{
+      max-width:1140px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(4,1fr);
+      text-align:center; padding:0;
+    }
+    .stat{
+      padding:1.8rem 1rem;
+      border-right:1px solid rgba(255,255,255,.1);
+    }
+    .stat:last-child{ border:none; }
+    .stat-nb{
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.4rem; color:var(--or); font-weight:700;
+    }
+    .stat-lbl{ font-size:.8rem; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,.65); margin-top:.2rem; }
+ 
+    /* ── CONTENU PRINCIPAL ── */
+    .main-wrap{
+      max-width:1140px; margin:0 auto;
+      display:grid; grid-template-columns:1fr 330px;
+      gap:3rem; padding:4.5rem 2rem;
+    }
+ 
+    /* ARTICLE */
+    article .titre-section{ margin-bottom:1rem; }
+    article p{ color:#3d2e22; margin-bottom:1.1rem; font-size:1rem; }
+ 
+    .cards-mini{
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1rem; margin:2rem 0;
+    }
+    .card-mini{
+      background:var(--creme);
+      border-top:4px solid var(--or);
+      padding:1.3rem 1rem; text-align:center;
+      transition:transform .2s;
+    }
+    .card-mini:hover{ transform:translateY(-4px); }
+    .card-mini .icone{ font-size:2rem; margin-bottom:.5rem; }
+    .card-mini h3{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1rem; color:var(--bleu); margin-bottom:.3rem;
+    }
+    .card-mini p{ font-size:.85rem; color:var(--gris); margin:0; }
+ 
+    .encadre-bleu{
+      background:var(--bleu); color:rgba(255,255,255,.85);
+      padding:1.6rem 2rem; margin-top:2rem;
+    }
+    .encadre-bleu h3{
+      font-family:'Cormorant Garamond',serif;
+      color:var(--or); font-size:1.2rem; margin-bottom:1rem;
+    }
+    .encadre-bleu ul{ list-style:none; }
+    .encadre-bleu li{
+      padding:.45rem 0; border-bottom:1px solid rgba(255,255,255,.08);
+      font-size:.9rem;
+    }
+    .encadre-bleu li:last-child{ border:none; }
+    .encadre-bleu strong{ color:var(--or-clair); }
+ 
+    /* ASIDE */
+    aside{ align-self:start; }
+    .aside-card{
+      background:var(--creme);
+      border-left:4px solid var(--or);
+      padding:1.5rem; margin-bottom:1.5rem;
+    }
+    .aside-card h3{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.1rem; color:var(--bleu); margin-bottom:1rem;
+    }
+    .actus-item{
+      border-bottom:1px solid rgba(26,58,92,.12);
+      padding:.75rem 0; font-size:.88rem; color:#3d2e22; line-height:1.5;
+    }
+    .actus-item:last-child{ border:none; padding-bottom:0; }
+    .actus-item time{ display:block; font-size:.76rem; color:var(--or); margin-bottom:.2rem; font-weight:700; }
+ 
+    .meteo-grid{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem;
+    }
+    .meteo-cell{
+      background:var(--bleu); color:#fff;
+      padding:.7rem .5rem; text-align:center;
+    }
+    .meteo-cell .t{ font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--or-clair); }
+    .meteo-cell .m{ font-size:.72rem; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,.6); }
+ 
+    .aside-cta{
+      background:var(--vert); color:#fff;
+      padding:1.6rem; text-align:center;
+    }
+    .aside-cta h3{ font-family:'Cormorant Garamond',serif; font-size:1.15rem; margin-bottom:.6rem; }
+    .aside-cta p{ font-size:.86rem; margin-bottom:1.1rem; }
+    .aside-cta a{
+      display:inline-block; background:#fff; color:var(--vert);
+      font-weight:700; font-size:.82rem; padding:.6rem 1.4rem;
+      text-decoration:none; text-transform:uppercase; letter-spacing:1px;
+    }
+    .aside-cta a:hover{ background:var(--creme); }
+ 
+    @media(max-width:768px){
+      .main-wrap{ grid-template-columns:1fr; }
+      .cards-mini{ grid-template-columns:1fr; }
+      .stats-inner{ grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- ══════ HEADER ══════ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="etoile">★</span> Rabat Royale
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="actif">Accueil</a></li>
+        <li><a href="lieux.html">Lieux Touristiques</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+ 
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">Guide Touristique Officiel</span>
+    <h1>Découvrez <em>Rabat</em></h1>
+    <p class="hero-sub">
+      Capitale du Royaume, ville royale et patrimoine mondial de l'UNESCO —
+      où l'histoire millénaire rencontre la modernité élégante.
+    </p>
+    <div class="hero-btns">
+      <a href="lieux.html" class="btn-principal">Explorer les lieux</a>
+      <a href="reservation.html" class="btn-vide">Réserver une visite</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══════ CONTENU PRINCIPAL ══════ -->
+<div class="main-wrap">
+ 
+  <!-- ARTICLE -->
+  <article>
+    <h2 class="titre-section">La Capitale Royale du Maroc</h2>
+    <p>
+      Fondée au XII<sup>e</sup> siècle par les Almohades, <strong>Rabat</strong> est la capitale politique
+      et administrative du Royaume du Maroc. Inscrite au Patrimoine mondial de l'UNESCO en 2012,
+      la ville réunit en un seul lieu des trésors historiques exceptionnels et une modernité assumée.
+    </p>
+    <p>
+      Son emblématique <em>Tour Hassan</em>, le somptueux <em>Mausolée Mohammed V</em>,
+      la pittoresque <em>Kasbah des Oudaïas</em> et ses jardins andalous font de Rabat
+      une destination incontournable au Maroc.
+    </p>
+ 
+    <div class="cards-mini">
+      <div class="card-mini">
+        <div class="icone">🏯</div>
+        <h3>Monuments royaux</h3>
+        <p>Kasbah, Tour Hassan, Mausolée Mohammed V</p>
+      </div>
+      <div class="card-mini">
+        <div class="icone">🌊</div>
+        <h3>Océan & Nature</h3>
+        <p>Plages de Rabat et jardins exotiques</p>
+      </div>
+      <div class="card-mini">
+        <div class="icone">🎭</div>
+        <h3>Culture vivante</h3>
+        <p>Musées, festivals et art contemporain</p>
+      </div>
+    </div>
+ 
+    <p>
+      Rabat est une ville à taille humaine, agréable à parcourir à pied. La <strong>médina</strong>
+      est moins labyrinthique que celle de Fès, idéale pour un premier voyage au Maroc.
+      Le quartier de l'<strong>Agdal</strong> et du <strong>Hassan II</strong> offrent une atmosphère
+      moderne avec cafés, restaurants et boutiques tendance.
+    </p>
+ 
+    <div class="encadre-bleu">
+      <h3>📋 Informations pratiques</h3>
+      <ul>
+        <li><strong>Meilleure période :</strong> Printemps (mars–mai) et automne (sept–nov)</li>
+        <li><strong>Langue :</strong> Arabe darija, français</li>
+        <li><strong>Monnaie :</strong> Dirham marocain (MAD)</li>
+        <li><strong>Fuseau horaire :</strong> GMT+1 (toute l'année)</li>
+        <li><strong>Aéroport :</strong> Rabat-Salé (RBA), 10 km du centre-ville</li>
+        <li><strong>Train :</strong> Al-Boraq (TGV) → Casablanca en 45 min</li>
+        <li><strong>Visa :</strong> Non requis pour de nombreux pays</li>
+      </ul>
+    </div>
+  </article>
+ 
+  <!-- ASIDE -->
+  <aside>
+    <div class="aside-card">
+      <h3>📰 Actualités & Événements</h3>
+      <div class="actus-item">
+        <time datetime="2025-07">Juillet 2025</time>
+        Festival Mawazine — Rythmes du Monde : des dizaines d'artistes internationaux à Rabat.
+      </div>
+      <div class="actus-item">
+        <time datetime="2025-05">Mai 2025</time>
+        Ouverture du nouveau Musée de l'Histoire et des Civilisations dans le quartier Hassan.
+      </div>
+      <div class="actus-item">
+        <time datetime="2025-04">Avril 2025</time>
+        Rénovation achevée des jardins andalous de la Kasbah des Oudaïas.
+      </div>
+    </div>
+ 
+    <div class="aside-card">
+      <h3>🌡️ Climat à Rabat</h3>
+      <div class="meteo-grid">
+        <div class="meteo-cell"><div class="t">15°</div><div class="m">Janv.</div></div>
+        <div class="meteo-cell"><div class="t">20°</div><div class="m">Avril</div></div>
+        <div class="meteo-cell"><div class="t">29°</div><div class="m">Juillet</div></div>
+        <div class="meteo-cell"><div class="t">23°</div><div class="m">Oct.</div></div>
+      </div>
+    </div>
+ 
+    <div class="aside-cta">
+      <h3>Prêt à visiter Rabat ?</h3>
+      <p>Réservez votre guide et votre hébergement dès maintenant.</p>
+      <a href="reservation.html">Réserver maintenant</a>
+    </div>
+  </aside>
+ 
+</div>
+ 
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>★ Rabat Royale</h4>
+      <p>Votre guide touristique de référence pour découvrir Rabat, capitale royale et patrimoine mondial de l'UNESCO.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="lieux.html">Lieux Touristiques</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact rapide</h4>
+      <p>
+        📍 Avenue Mohammed V, Rabat, Maroc<br>
+        📞 +212 5 37 00 00 00<br>
+        ✉️ info@rabat-royale.ma
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Rabat Royale – Guide Touristique | Projet HTML5 Éducatif
+  </div>
+</footer>
+ 
+</body>
+</html>
+ 

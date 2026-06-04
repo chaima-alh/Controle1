@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Rabat Royale – Contact</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── BANDEAU ── */
+    .page-banner{
+      background:
+        linear-gradient(135deg,rgba(10,25,50,.85) 0%,rgba(45,106,79,.65) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Rabat_Kasbah_des_Oudaias.jpg/1280px-Rabat_Kasbah_des_Oudaias.jpg')
+        center/cover no-repeat;
+      padding:5rem 2rem 4rem; text-align:center; color:#fff;
+    }
+    .page-banner h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.2rem,6vw,4rem); margin-bottom:.5rem;
+    }
+    .page-banner h1 em{ color:var(--or-clair); font-style:italic; }
+    .page-banner p{ color:rgba(255,255,255,.8); }
+    .breadcrumb{ font-size:.8rem; color:rgba(255,255,255,.6); margin-bottom:1rem; letter-spacing:2px; text-transform:uppercase; }
+    .breadcrumb a{ color:var(--or); text-decoration:none; }
+
+    /* ── SECTION CONTACT ── */
+    .section-contact{ padding:4.5rem 0 5rem; }
+    .contact-grid{
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:3rem; align-items:start;
+    }
+
+    /* ── COLONNE INFOS ── */
+    .contact-infos h2{ margin-bottom:.5rem; }
+    .contact-infos .sous-titre{ margin-bottom:2rem; }
+
+    .info-card{
+      display:flex; align-items:flex-start; gap:1.1rem;
+      padding:1.3rem 1.4rem; margin-bottom:1rem;
+      background:#fff; border-left:4px solid var(--or);
+      border-bottom:1px solid rgba(26,58,92,.1);
+      transition:box-shadow .2s;
+    }
+    .info-card:hover{ box-shadow:0 4px 16px rgba(26,58,92,.1); }
+    .info-card .ic{
+      font-size:1.6rem; flex-shrink:0;
+      width:44px; text-align:center;
+    }
+    .info-card-txt h3{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.05rem; color:var(--bleu); margin-bottom:.3rem; font-weight:700;
+    }
+    .info-card-txt p, .info-card-txt a{
+      font-size:.9rem; color:#3d2e22; line-height:1.6;
+      text-decoration:none;
+    }
+    .info-card-txt a{ color:var(--bleu-med); }
+    .info-card-txt a:hover{ color:var(--or); text-decoration:underline; }
+
+    /* Horaires */
+    .horaires{
+      background:var(--bleu); color:rgba(255,255,255,.85);
+      padding:1.4rem 1.6rem; margin-top:1.5rem;
+    }
+    .horaires h3{
+      font-family:'Cormorant Garamond',serif;
+      color:var(--or); font-size:1.1rem; margin-bottom:1rem;
+    }
+    .horaires table{ width:100%; border-collapse:collapse; font-size:.86rem; }
+    .horaires td{ padding:.35rem 0; border-bottom:1px solid rgba(255,255,255,.08); }
+    .horaires td:last-child{ text-align:right; color:rgba(255,255,255,.65); }
+    .horaires tr:last-child td{ border:none; }
+    .ferme{ color:#e74c3c !important; }
+
+    /* Réseaux sociaux */
+    .socials{ display:flex; gap:.7rem; margin-top:1.5rem; flex-wrap:wrap; }
+    .social-btn{
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.5rem 1.1rem; font-size:.82rem; font-weight:700;
+      text-decoration:none; letter-spacing:.5px;
+      transition:transform .15s, box-shadow .15s;
+      border:2px solid;
+    }
+    .social-btn:hover{ transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.15); }
+    .social-fb { border-color:#1877F2; color:#1877F2; }
+    .social-ig { border-color:#E4405F; color:#E4405F; }
+    .social-wa { border-color:#25D366; color:#25D366; }
+
+    /* ── COLONNE CARTE ── */
+    .contact-carte h2{ margin-bottom:.5rem; }
+    .contact-carte .sous-titre{ margin-bottom:1.5rem; }
+
+    .map-container{
+      border:3px solid var(--bleu);
+      overflow:hidden;
+      position:relative;
+    }
+    .map-container iframe{
+      display:block; width:100%; height:380px; border:none;
+    }
+    .map-badge{
+      position:absolute; top:12px; left:12px;
+      background:var(--bleu); color:var(--or);
+      font-family:'Cormorant Garamond',serif;
+      font-size:.85rem; font-weight:700;
+      padding:.3rem .8rem; letter-spacing:.5px;
+    }
+
+    .map-adresse{
+      background:var(--creme); padding:1rem 1.4rem;
+      display:flex; align-items:center; gap:.8rem;
+      border-top:2px solid var(--or);
+      font-size:.88rem; color:#3d2e22;
+    }
+    .map-adresse .pin{ font-size:1.2rem; }
+
+    /* ── URGENCE ── */
+    .section-urgence{
+      background:var(--bleu); color:#fff;
+      padding:3rem 0;
+    }
+    .urgence-inner{
+      max-width:1140px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1.5rem; padding:0 2rem;
+      text-align:center;
+    }
+    .urgence-card{
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.15);
+      padding:1.5rem 1rem;
+    }
+    .urgence-card .u-icon{ font-size:2rem; margin-bottom:.6rem; }
+    .urgence-card h3{
+      font-family:'Cormorant Garamond',serif;
+      color:var(--or); font-size:1.05rem; margin-bottom:.4rem;
+    }
+    .urgence-card p{ font-size:.86rem; color:rgba(255,255,255,.7); }
+    .urgence-card a{ color:var(--or-clair); font-weight:700; text-decoration:none; }
+
+    @media(max-width:900px){
+      .contact-grid{ grid-template-columns:1fr; }
+      .urgence-inner{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="etoile">★</span> Rabat Royale</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="lieux.html">Lieux Touristiques</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="contact.html" class="actif">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════ BANDEAU ══════ -->
+<div class="page-banner">
+  <div class="breadcrumb"><a href="index.html">Accueil</a> &rsaquo; Contact</div>
+  <h1>Nous <em>Contacter</em></h1>
+  <p>Notre équipe est à votre disposition pour répondre à toutes vos questions</p>
+</div>
+
+<!-- ══════ SECTION CONTACT ══════ -->
+<section class="section-contact">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- COLONNE INFOS -->
+      <div class="contact-infos">
+        <h2 class="titre-section">Nos Coordonnées</h2>
+        <p class="sous-titre">Contactez-nous par le moyen qui vous convient le mieux</p>
+
+        <div class="info-card">
+          <div class="ic">📍</div>
+          <div class="info-card-txt">
+            <h3>Adresse</h3>
+            <p>
+              Office du Tourisme de Rabat<br>
+              22, Avenue Mohammed V<br>
+              10000 Rabat – Maroc
+            </p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="ic">📞</div>
+          <div class="info-card-txt">
+            <h3>Téléphone</h3>
+            <p>
+              Ligne principale : <a href="tel:+212537000000">+212 5 37 00 00 00</a><br>
+              WhatsApp : <a href="https://wa.me/212661000000">+212 6 61 00 00 00</a><br>
+              Urgences tourisme : <a href="tel:+212537111222">+212 5 37 11 12 22</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="ic">✉️</div>
+          <div class="info-card-txt">
+            <h3>Email</h3>
+            <p>
+              Informations générales : <a href="mailto:info@rabat-royale.ma">info@rabat-royale.ma</a><br>
+              Réservations : <a href="mailto:reservation@rabat-royale.ma">reservation@rabat-royale.ma</a><br>
+              Presse & partenariats : <a href="mailto:presse@rabat-royale.ma">presse@rabat-royale.ma</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="ic">🌐</div>
+          <div class="info-card-txt">
+            <h3>Site web officiel</h3>
+            <p>
+              <a href="https://www.visitrabat.com" target="_blank">www.visitrabat.com</a><br>
+              <a href="https://www.tourisme.ma" target="_blank">www.tourisme.ma</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- HORAIRES -->
+        <div class="horaires">
+          <h3>🕐 Horaires d'ouverture</h3>
+          <table>
+            <tr><td>Lundi – Vendredi</td><td>08h30 – 17h30</td></tr>
+            <tr><td>Samedi</td><td>09h00 – 14h00</td></tr>
+            <tr><td>Dimanche</td><td class="ferme">Fermé</td></tr>
+            <tr><td>Jours fériés</td><td class="ferme">Fermé</td></tr>
+          </table>
+        </div>
+
+        <!-- RÉSEAUX SOCIAUX -->
+        <div class="socials">
+          <a href="#" class="social-btn social-fb">📘 Facebook</a>
+          <a href="#" class="social-btn social-ig">📸 Instagram</a>
+          <a href="#" class="social-btn social-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- COLONNE CARTE -->
+      <div class="contact-carte">
+        <h2 class="titre-section">Nous Localiser</h2>
+        <p class="sous-titre">Office du Tourisme – Avenue Mohammed V, Rabat</p>
+
+        <!-- IFRAME GOOGLE MAPS — Rabat, Maroc -->
+        <div class="map-container">
+          <span class="map-badge">📍 Rabat, Maroc</span>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53009.46698408657!2d-6.878452!3d33.9715904!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda76b872f52e9e9%3A0x7eed35b6d9a2a875!2sRabat%2C%20Maroc!5e0!3m2!1sfr!2sma!4v1714500000000!5m2!1sfr!2sma"
+            width="600" height="380"
+            style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Carte de Rabat – Office du Tourisme">
+          </iframe>
+        </div>
+        <div class="map-adresse">
+          <span class="pin">📍</span>
+          <span>22, Avenue Mohammed V — 10000 Rabat, Maroc</span>
+        </div>
+
+        <!-- Comment venir -->
+        <div style="margin-top:1.5rem; background:var(--creme); padding:1.4rem 1.6rem;">
+          <h3 style="font-family:'Cormorant Garamond',serif; color:var(--bleu); font-size:1.1rem; margin-bottom:.9rem;">
+            🚌 Comment nous rejoindre
+          </h3>
+          <p style="font-size:.88rem; color:#3d2e22; margin-bottom:.5rem;">
+            <strong>🚆 Train :</strong> Gare de Rabat-Ville (5 min à pied) — lignes Casablanca, Fès, Tanger
+          </p>
+          <p style="font-size:.88rem; color:#3d2e22; margin-bottom:.5rem;">
+            <strong>🚌 Bus :</strong> Lignes 2, 12, 17 — arrêt « Parlament »
+          </p>
+          <p style="font-size:.88rem; color:#3d2e22; margin-bottom:.5rem;">
+            <strong>🚗 Voiture :</strong> Parking payant Boulevard Hassan II (200 m)
+          </p>
+          <p style="font-size:.88rem; color:#3d2e22;">
+            <strong>✈️ Aéroport :</strong> Rabat-Salé (RBA) — taxi ou navette (20-30 min)
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SECTION URGENCES / NUMÉROS UTILES ══════ -->
+<section class="section-urgence">
+  <div class="urgence-inner">
+    <div class="urgence-card">
+      <div class="u-icon">🚨</div>
+      <h3>Urgences générales</h3>
+      <p>Police secours : <a href="tel:19">19</a><br>
+         SAMU / Ambulance : <a href="tel:15">15</a><br>
+         Pompiers : <a href="tel:15">15</a></p>
+    </div>
+    <div class="urgence-card">
+      <div class="u-icon">🏥</div>
+      <h3>Hôpital Ibn Sina</h3>
+      <p>Hôpital universitaire central de Rabat<br>
+         <a href="tel:+212537674242">+212 5 37 67 42 42</a><br>
+         Avenue Ibn Sina, Agdal</p>
+    </div>
+    <div class="urgence-card">
+      <div class="u-icon">🏛️</div>
+      <h3>Tourisme & Consulats</h3>
+      <p>Office National du Tourisme<br>
+         <a href="tel:+212537481531">+212 5 37 48 15 31</a><br>
+         Assistance aux visiteurs étrangers</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>★ Rabat Royale</h4>
+      <p>Votre guide touristique pour découvrir Rabat, capitale royale et patrimoine mondial de l'UNESCO.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="lieux.html">Lieux Touristiques</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact rapide</h4>
+      <p>
+        📍 22, Avenue Mohammed V, Rabat<br>
+        📞 +212 5 37 00 00 00<br>
+        ✉️ info@rabat-royale.ma
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Rabat Royale – Guide Touristique | Projet HTML5 Éducatif
+  </div>
+</footer>
+
+</body>
+</html>
